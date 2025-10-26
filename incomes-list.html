@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Documentação do endpoint de listagem de contas a receber da API Holdprint">
+  <title>Contas a Receber - Listagem | Holdprint API</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <div class="docs-container">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <a href="index.html" class="logo">
+          <div class="logo-icon">&lt;/&gt;</div>
+          Holdprint API
+        </a>
+      </div>
+
+      <nav class="nav-menu">
+        <div class="nav-section">
+          <h3 class="nav-section-title">Primeiros Passos</h3>
+          <ul class="nav-list">
+            <li class="nav-item">
+              <a href="index.html" class="nav-link">Introdução</a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="nav-section">
+          <h3 class="nav-section-title">Endpoints</h3>
+          <ul class="nav-list">
+            <li class="nav-item">
+              <div class="nav-group" data-group="budgets">
+                <div class="nav-group-title">
+                  <span>Orçamentos</span>
+                  <svg class="nav-group-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                  </svg>
+                </div>
+                <ul class="nav-sublist">
+                  <li class="nav-item">
+                    <a href="budgets-list.html" class="nav-link">Listagem</a>
+                  </li>
+                </ul>
+              </div>
+            </li>
+
+            <li class="nav-item">
+              <div class="nav-group" data-group="jobs">
+                <div class="nav-group-title">
+                  <span>Jobs</span>
+                  <svg class="nav-group-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                  </svg>
+                </div>
+                <ul class="nav-sublist">
+                  <li class="nav-item">
+                    <a href="jobs-list.html" class="nav-link">Listagem</a>
+                  </li>
+                </ul>
+              </div>
+            </li>
+
+            <li class="nav-item">
+              <div class="nav-group" data-group="expenses">
+                <div class="nav-group-title">
+                  <span>Contas a Pagar</span>
+                  <svg class="nav-group-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                  </svg>
+                </div>
+                <ul class="nav-sublist">
+                  <li class="nav-item">
+                    <a href="expenses-list.html" class="nav-link">Listagem</a>
+                  </li>
+                </ul>
+              </div>
+            </li>
+
+            <li class="nav-item">
+              <div class="nav-group expanded" data-group="incomes">
+                <div class="nav-group-title">
+                  <span>Contas a Receber</span>
+                  <svg class="nav-group-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                  </svg>
+                </div>
+                <ul class="nav-sublist">
+                  <li class="nav-item">
+                    <a href="incomes-list.html" class="nav-link">Listagem</a>
+                  </li>
+                </ul>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <div class="content-wrapper">
+        <!-- Endpoint Header -->
+        <div class="endpoint-header">
+          <div class="endpoint-method-url">
+            <span class="method-badge">GET</span>
+            <code class="endpoint-url">/api-key/incomes/data</code>
+          </div>
+          <p class="endpoint-description">
+            Consulta dados de receitas (contas a receber) com informações sobre valores, vencimentos, clientes,
+            métodos de recebimento, classificações contábeis e centros de receita.
+          </p>
+        </div>
+
+        <h2 id="visao-geral">Visão Geral</h2>
+
+        <p>
+          Este endpoint permite consultar receitas registradas no sistema de gestão financeira, com suporte
+          a paginação e filtros por data de vencimento. Os dados incluem informações detalhadas sobre:
+        </p>
+
+        <ul>
+          <li>Valores originais e a receber</li>
+          <li>Datas (vencimento, recebimento, criação, competência)</li>
+          <li>Clientes/entidades relacionadas</li>
+          <li>Métodos de recebimento</li>
+          <li>Classificações contábeis (plano de contas)</li>
+          <li>Centros de receita</li>
+          <li>Recebimentos parciais</li>
+        </ul>
+
+        <div class="alert alert-warning">
+          <strong>⚠️ Filtro Padrão</strong><br>
+          Se nenhuma data for informada, este endpoint retorna apenas receitas do <strong>mês corrente</strong>
+          baseado na data de vencimento (<code>DueDate</code>).
+        </div>
+
+        <h2 id="autenticacao">Autenticação</h2>
+
+        <p>Este endpoint requer autenticação via <strong>API Key</strong> no header:</p>
+
+        <div class="code-block-wrapper">
+          <div class="code-block-header">
+            <span class="code-language">HTTP</span>
+            <button class="copy-button">Copiar</button>
+          </div>
+          <pre><code class="language-http">x-api-key: sua_api_key_aqui</code></pre>
+        </div>
+
+        <h2 id="parametros">Parâmetros de Consulta</h2>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Parâmetro</th>
+                <th>Tipo</th>
+                <th>Padrão</th>
+                <th>Descrição</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>page</code></td>
+                <td>integer</td>
+                <td>1</td>
+                <td>Número da página a ser retornada (mínimo: 1)</td>
+              </tr>
+              <tr>
+                <td><code>pageSize</code></td>
+                <td>integer</td>
+                <td>20</td>
+                <td>Quantidade de registros por página (mínimo: 1, máximo: 100)</td>
+              </tr>
+              <tr>
+                <td><code>startDate</code></td>
+                <td>datetime</td>
+                <td>Primeiro dia do mês atual</td>
+                <td>Data inicial para filtro por vencimento</td>
+              </tr>
+              <tr>
+                <td><code>endDate</code></td>
+                <td>datetime</td>
+                <td>Último dia do mês atual</td>
+                <td>Data final para filtro por vencimento</td>
+              </tr>
+              <tr>
+                <td><code>language</code></td>
+                <td>string</td>
+                <td>"pt-BR"</td>
+                <td>Código do idioma para traduções</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="estrutura-resposta">Estrutura da Resposta</h2>
+
+        <h3>IncomeDataModel</h3>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Propriedade</th>
+                <th>Tipo</th>
+                <th>Descrição</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>id</code></td>
+                <td>string</td>
+                <td>Identificador único da receita</td>
+              </tr>
+              <tr>
+                <td><code>description</code></td>
+                <td>string</td>
+                <td>Descrição da receita</td>
+              </tr>
+              <tr>
+                <td><code>originalAmount</code></td>
+                <td>decimal</td>
+                <td>Valor original da receita</td>
+              </tr>
+              <tr>
+                <td><code>amountReceivable</code></td>
+                <td>decimal</td>
+                <td>Valor a receber (pode diferir do original por descontos/juros)</td>
+              </tr>
+              <tr>
+                <td><code>dueDate</code></td>
+                <td>datetime</td>
+                <td>Data de vencimento</td>
+              </tr>
+              <tr>
+                <td><code>settlementDate</code></td>
+                <td>datetime</td>
+                <td>Data de liquidação (recebimento)</td>
+              </tr>
+              <tr>
+                <td><code>creationDate</code></td>
+                <td>datetime</td>
+                <td>Data de criação do registro</td>
+              </tr>
+              <tr>
+                <td><code>accrualDate</code></td>
+                <td>datetime</td>
+                <td>Data de competência</td>
+              </tr>
+              <tr>
+                <td><code>entityId</code></td>
+                <td>string</td>
+                <td>ID da entidade (cliente)</td>
+              </tr>
+              <tr>
+                <td><code>entityName</code></td>
+                <td>string</td>
+                <td>Nome do cliente</td>
+              </tr>
+              <tr>
+                <td><code>paymentMethodId</code></td>
+                <td>string</td>
+                <td>ID do método de recebimento</td>
+              </tr>
+              <tr>
+                <td><code>paymentMethodName</code></td>
+                <td>string</td>
+                <td>Nome do método de recebimento (ex: "Cartão de Crédito")</td>
+              </tr>
+              <tr>
+                <td><code>accountStatusType</code></td>
+                <td>string</td>
+                <td>Status da conta (Open, Received, Cancelled, etc.)</td>
+              </tr>
+              <tr>
+                <td><code>documentName</code></td>
+                <td>string</td>
+                <td>Nome/número do documento (ex: "NF-12345")</td>
+              </tr>
+              <tr>
+                <td><code>additionalInformation</code></td>
+                <td>string</td>
+                <td>Informações adicionais</td>
+              </tr>
+              <tr>
+                <td><code>active</code></td>
+                <td>boolean</td>
+                <td>Indica se a receita está ativa</td>
+              </tr>
+              <tr>
+                <td><code>hasPartialPayments</code></td>
+                <td>boolean</td>
+                <td>Indica se possui recebimentos parciais</td>
+              </tr>
+              <tr>
+                <td><code>differenceReasonType</code></td>
+                <td>string</td>
+                <td>Tipo de diferença (Discount, Interest, etc.)</td>
+              </tr>
+              <tr>
+                <td><code>incomeOriginType</code></td>
+                <td>string</td>
+                <td>Origem da receita (Manual, FromJob, etc.)</td>
+              </tr>
+              <tr>
+                <td><code>accountClassifications</code></td>
+                <td>array</td>
+                <td>Classificações contábeis (plano de contas)</td>
+              </tr>
+              <tr>
+                <td><code>financialRevenueCenters</code></td>
+                <td>array</td>
+                <td>Centros de receita financeiros</td>
+              </tr>
+              <tr>
+                <td><code>accountPayments</code></td>
+                <td>array</td>
+                <td>Lista de recebimentos realizados</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>IncomeAccountClassificationModel</h3>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Propriedade</th>
+                <th>Tipo</th>
+                <th>Descrição</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>chartOfAccountsPublicId</code></td>
+                <td>integer</td>
+                <td>ID público do plano de contas</td>
+              </tr>
+              <tr>
+                <td><code>chartOfAccountsName</code></td>
+                <td>string</td>
+                <td>Nome da classificação contábil</td>
+              </tr>
+              <tr>
+                <td><code>value</code></td>
+                <td>decimal</td>
+                <td>Valor alocado nesta classificação</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>IncomeFinancialRevenueCenterModel</h3>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Propriedade</th>
+                <th>Tipo</th>
+                <th>Descrição</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>revenueCenterPublicId</code></td>
+                <td>integer</td>
+                <td>ID público do centro de receita</td>
+              </tr>
+              <tr>
+                <td><code>revenueCenterName</code></td>
+                <td>string</td>
+                <td>Nome do centro de receita</td>
+              </tr>
+              <tr>
+                <td><code>value</code></td>
+                <td>decimal</td>
+                <td>Valor alocado neste centro de receita</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>IncomeAccountPaymentModel</h3>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Propriedade</th>
+                <th>Tipo</th>
+                <th>Descrição</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>amount</code></td>
+                <td>decimal</td>
+                <td>Valor do recebimento</td>
+              </tr>
+              <tr>
+                <td><code>paymentDate</code></td>
+                <td>datetime</td>
+                <td>Data do recebimento</td>
+              </tr>
+              <tr>
+                <td><code>paymentMethodId</code></td>
+                <td>string</td>
+                <td>ID do método de recebimento usado</td>
+              </tr>
+              <tr>
+                <td><code>paymentMethodName</code></td>
+                <td>string</td>
+                <td>Nome do método de recebimento</td>
+              </tr>
+              <tr>
+                <td><code>financialAccountId</code></td>
+                <td>string</td>
+                <td>ID da conta financeira</td>
+              </tr>
+              <tr>
+                <td><code>financialAccountName</code></td>
+                <td>string</td>
+                <td>Nome da conta financeira</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="exemplos">Exemplos de Uso</h2>
+
+        <h3>Exemplo 1: Buscar Receitas do Mês Atual (padrão)</h3>
+
+        <div class="code-block-wrapper">
+          <div class="code-block-header">
+            <span class="code-language">Bash</span>
+            <button class="copy-button">Copiar</button>
+          </div>
+          <pre><code class="language-bash">curl -X GET "https://api.holdprint.com/api-key/incomes/data" \
+  -H "x-api-key: sua_api_key_aqui"</code></pre>
+        </div>
+
+        <h3>Exemplo 2: Com Período Personalizado</h3>
+
+        <div class="code-block-wrapper">
+          <div class="code-block-header">
+            <span class="code-language">Bash</span>
+            <button class="copy-button">Copiar</button>
+          </div>
+          <pre><code class="language-bash">curl -X GET "https://api.holdprint.com/api-key/incomes/data?startDate=2025-01-01&endDate=2025-01-31" \
+  -H "x-api-key: sua_api_key_aqui"</code></pre>
+        </div>
+
+        <h3>Exemplo 3: Com Paginação Customizada</h3>
+
+        <div class="code-block-wrapper">
+          <div class="code-block-header">
+            <span class="code-language">Bash</span>
+            <button class="copy-button">Copiar</button>
+          </div>
+          <pre><code class="language-bash">curl -X GET "https://api.holdprint.com/api-key/incomes/data?page=2&pageSize=50" \
+  -H "x-api-key: sua_api_key_aqui"</code></pre>
+        </div>
+
+        <h3>Exemplo de Resposta</h3>
+
+        <div class="code-block-wrapper">
+          <div class="code-block-header">
+            <span class="code-language">JSON</span>
+            <button class="copy-button">Copiar</button>
+          </div>
+          <pre><code class="language-json">{
+  "data": [
+    {
+      "id": "507f1f77bcf86cd799439022",
+      "description": "Serviço de impressão - Pedido #12345",
+      "originalAmount": 5000.00,
+      "amountReceivable": 5000.00,
+      "dueDate": "2025-01-20T00:00:00Z",
+      "settlementDate": "2025-01-19T00:00:00Z",
+      "creationDate": "2025-01-05T14:30:00Z",
+      "accrualDate": "2025-01-05T00:00:00Z",
+      "entityId": "507f1f77bcf86cd799439023",
+      "entityName": "Cliente ABC Ltda",
+      "paymentMethodId": "507f1f77bcf86cd799439024",
+      "paymentMethodName": "Cartão de Crédito",
+      "accountStatusType": "Received",
+      "documentName": "NF-67890",
+      "additionalInformation": "Pagamento antecipado",
+      "active": true,
+      "hasPartialPayments": false,
+      "differenceReasonType": "None",
+      "incomeOriginType": "FromJob",
+      "accountClassifications": [
+        {
+          "chartOfAccountsPublicId": 301,
+          "chartOfAccountsName": "Receita de Serviços",
+          "value": 5000.00
+        }
+      ],
+      "financialRevenueCenters": [
+        {
+          "revenueCenterPublicId": 401,
+          "revenueCenterName": "Departamento de Impressão",
+          "value": 5000.00
+        }
+      ],
+      "accountPayments": [
+        {
+          "amount": 5000.00,
+          "paymentDate": "2025-01-19T10:00:00Z",
+          "paymentMethodId": "507f1f77bcf86cd799439024",
+          "paymentMethodName": "Cartão de Crédito",
+          "financialAccountId": "507f1f77bcf86cd799439025",
+          "financialAccountName": "Conta Corrente Principal"
+        }
+      ]
+    }
+  ],
+  "totalCount": 85,
+  "page": 1,
+  "pageSize": 20,
+  "totalPages": 5,
+  "hasNextPage": true,
+  "hasPreviousPage": false
+}</code></pre>
+        </div>
+
+        <h2 id="regras-negocio">Regras de Negócio</h2>
+
+        <h3>Filtros Aplicados</h3>
+        <ul>
+          <li><strong>Soft Delete</strong>: Apenas receitas com <code>Deleted = false</code></li>
+          <li><strong>Status</strong>: Apenas receitas com <code>Active = true</code></li>
+          <li><strong>Período</strong>: Receitas com <code>DueDate</code> entre <code>startDate</code> e <code>endDate</code></li>
+        </ul>
+
+        <h3>Normalização de Parâmetros</h3>
+        <ul>
+          <li><strong>pageSize</strong>: Valores menores que 1 são ajustados para 20; máximo de 100</li>
+          <li><strong>page</strong>: Valores menores que 1 são ajustados para 1</li>
+          <li><strong>Range de Datas</strong>: Padrão é o mês corrente (primeiro ao último dia)</li>
+        </ul>
+
+        <h2 id="seguranca">Segurança e Multi-tenancy</h2>
+
+        <ul>
+          <li>Cada API Key está vinculada a um <code>AccountId</code></li>
+          <li>O lifetime scope customizado garante isolamento completo entre contas</li>
+          <li>Apenas dados da conta associada à API Key são retornados</li>
+          <li>Impossível acessar dados de outras contas</li>
+        </ul>
+
+        <h2 id="codigos-status">Códigos de Status</h2>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Código</th>
+                <th>Descrição</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>200 OK</code></td>
+                <td>Requisição bem-sucedida, retorna os dados</td>
+              </tr>
+              <tr>
+                <td><code>401 Unauthorized</code></td>
+                <td>API Key inválida ou ausente</td>
+              </tr>
+              <tr>
+                <td><code>400 Bad Request</code></td>
+                <td>Parâmetros inválidos</td>
+              </tr>
+              <tr>
+                <td><code>500 Internal Server Error</code></td>
+                <td>Erro interno no servidor</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="boas-praticas">Boas Práticas</h2>
+
+        <ul>
+          <li>Use filtros de data específicos para grandes volumes de dados</li>
+          <li>Limite o <code>pageSize</code> entre 20 e 50 para otimizar performance</li>
+          <li>Verifique <code>hasNextPage</code> antes de solicitar a próxima página</li>
+          <li>Implemente cache local quando apropriado</li>
+          <li>Implemente retry com backoff exponencial para erros 429</li>
+          <li>Monitore recebimentos em atraso usando o campo <code>dueDate</code></li>
+        </ul>
+
+        <div class="alert alert-success">
+          <strong>✨ Performance</strong><br>
+          Todas as queries utilizam projeções MongoDB para carregar apenas campos necessários,
+          e entidades relacionadas são carregadas em lote para evitar N+1 queries.
+        </div>
+
+        <div class="alert alert-info">
+          <strong>💡 Relacionamento com Jobs</strong><br>
+          Muitas receitas são geradas automaticamente a partir de Jobs (<code>incomeOriginType = "FromJob"</code>).
+          Use o endpoint de Jobs para obter informações detalhadas sobre a origem da receita.
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="assets/script.js"></script>
+</body>
+</html>

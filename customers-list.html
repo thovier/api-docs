@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Documentação do endpoint de listagem de clientes da API Holdprint">
+  <title>Clientes - Listagem | Holdprint API</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <div class="docs-container">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <a href="index.html" class="logo">
+          <div class="logo-icon">&lt;/&gt;</div>
+          Holdprint API
+        </a>
+      </div>
+
+      <nav class="nav-menu">
+        <div class="nav-section">
+          <h3 class="nav-section-title">Primeiros Passos</h3>
+          <ul class="nav-list">
+            <li class="nav-item">
+              <a href="index.html" class="nav-link">Introdução</a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="nav-section">
+          <h3 class="nav-section-title">Endpoints</h3>
+          <ul class="nav-list">
+            <li class="nav-item">
+              <div class="nav-group" data-group="budgets">
+                <div class="nav-group-title">
+                  <span>Orçamentos</span>
+                  <svg class="nav-group-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                  </svg>
+                </div>
+                <ul class="nav-sublist">
+                  <li class="nav-item">
+                    <a href="budgets-list.html" class="nav-link">Listagem</a>
+                  </li>
+                </ul>
+              </div>
+            </li>
+
+            <li class="nav-item">
+              <div class="nav-group" data-group="jobs">
+                <div class="nav-group-title">
+                  <span>Jobs</span>
+                  <svg class="nav-group-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                  </svg>
+                </div>
+                <ul class="nav-sublist">
+                  <li class="nav-item">
+                    <a href="jobs-list.html" class="nav-link">Listagem</a>
+                  </li>
+                </ul>
+              </div>
+            </li>
+
+            <li class="nav-item">
+              <div class="nav-group" data-group="expenses">
+                <div class="nav-group-title">
+                  <span>Contas a Pagar</span>
+                  <svg class="nav-group-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                  </svg>
+                </div>
+                <ul class="nav-sublist">
+                  <li class="nav-item">
+                    <a href="expenses-list.html" class="nav-link">Listagem</a>
+                  </li>
+                </ul>
+              </div>
+            </li>
+
+            <li class="nav-item">
+              <div class="nav-group" data-group="incomes">
+                <div class="nav-group-title">
+                  <span>Contas a Receber</span>
+                  <svg class="nav-group-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                  </svg>
+                </div>
+                <ul class="nav-sublist">
+                  <li class="nav-item">
+                    <a href="incomes-list.html" class="nav-link">Listagem</a>
+                  </li>
+                </ul>
+              </div>
+            </li>
+
+            <li class="nav-item">
+              <div class="nav-group expanded" data-group="customers">
+                <div class="nav-group-title">
+                  <span>Clientes</span>
+                  <svg class="nav-group-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                  </svg>
+                </div>
+                <ul class="nav-sublist">
+                  <li class="nav-item">
+                    <a href="customers-list.html" class="nav-link">Listagem</a>
+                  </li>
+                </ul>
+              </div>
+            </li>
+
+            <li class="nav-item">
+              <div class="nav-group" data-group="suppliers">
+                <div class="nav-group-title">
+                  <span>Fornecedores</span>
+                  <svg class="nav-group-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                  </svg>
+                </div>
+                <ul class="nav-sublist">
+                  <li class="nav-item">
+                    <a href="suppliers-list.html" class="nav-link">Listagem</a>
+                  </li>
+                </ul>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <div class="content-wrapper">
+        <!-- Endpoint Header -->
+        <div class="endpoint-header">
+          <div class="endpoint-method-url">
+            <span class="method-badge">GET</span>
+            <code class="endpoint-url">/api-key/customers/data</code>
+          </div>
+          <p class="endpoint-description">
+            Consulta dados cadastrais de clientes com informações sobre contatos, endereços,
+            limites de crédito e campos customizados.
+          </p>
+        </div>
+
+        <h2 id="visao-geral">Visão Geral</h2>
+
+        <p>
+          Este endpoint permite consultar clientes cadastrados no sistema, com suporte
+          a paginação e busca por termo. Os dados incluem informações detalhadas sobre:
+        </p>
+
+        <ul>
+          <li>Dados cadastrais básicos (nome, email, telefone, site)</li>
+          <li>Tipo de entidade (Pessoa Física ou Jurídica)</li>
+          <li>Status de ativação e timestamps</li>
+          <li>Limite de crédito para vendas e disponibilidade</li>
+          <li>Informações de conversão de Lead</li>
+          <li>Endereços completos</li>
+          <li>Contatos vinculados</li>
+          <li>Campos personalizados customizáveis</li>
+        </ul>
+
+        <h2 id="autenticacao">Autenticação</h2>
+
+        <p>Este endpoint requer autenticação via <strong>API Key</strong> no header:</p>
+
+        <div class="code-block-wrapper">
+          <div class="code-block-header">
+            <span class="code-language">HTTP</span>
+            <button class="copy-button">Copiar</button>
+          </div>
+          <pre><code class="language-http">x-api-key: sua_api_key_aqui</code></pre>
+        </div>
+
+        <h2 id="parametros">Parâmetros de Consulta</h2>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Parâmetro</th>
+                <th>Tipo</th>
+                <th>Padrão</th>
+                <th>Descrição</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>page</code></td>
+                <td>integer</td>
+                <td>1</td>
+                <td>Número da página a ser retornada (mínimo: 1)</td>
+              </tr>
+              <tr>
+                <td><code>pageSize</code></td>
+                <td>integer</td>
+                <td>20</td>
+                <td>Quantidade de registros por página (mínimo: 1, máximo: 100)</td>
+              </tr>
+              <tr>
+                <td><code>searchTerm</code></td>
+                <td>string</td>
+                <td>null</td>
+                <td>Termo para busca por nome do cliente (opcional)</td>
+              </tr>
+              <tr>
+                <td><code>language</code></td>
+                <td>string</td>
+                <td>"pt-BR"</td>
+                <td>Código do idioma para traduções</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="alert alert-info">
+          <strong>🔍 Busca por Termo</strong><br>
+          O parâmetro <code>searchTerm</code> permite filtrar clientes cujo nome contenha o termo informado,
+          facilitando buscas específicas no cadastro.
+        </div>
+
+        <h2 id="estrutura-resposta">Estrutura da Resposta</h2>
+
+        <h3>CustomerDataModel</h3>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Propriedade</th>
+                <th>Tipo</th>
+                <th>Descrição</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>id</code></td>
+                <td>string</td>
+                <td>Identificador único do cliente</td>
+              </tr>
+              <tr>
+                <td><code>name</code></td>
+                <td>string</td>
+                <td>Nome ou razão social do cliente</td>
+              </tr>
+              <tr>
+                <td><code>fullName</code></td>
+                <td>string</td>
+                <td>Nome completo do cliente</td>
+              </tr>
+              <tr>
+                <td><code>mainEmail</code></td>
+                <td>string</td>
+                <td>Email principal</td>
+              </tr>
+              <tr>
+                <td><code>mainPhoneNumber</code></td>
+                <td>string</td>
+                <td>Telefone principal</td>
+              </tr>
+              <tr>
+                <td><code>site</code></td>
+                <td>string</td>
+                <td>Site ou URL do cliente</td>
+              </tr>
+              <tr>
+                <td><code>entityType</code></td>
+                <td>string</td>
+                <td>Tipo de entidade: "LegalEntity" (PJ) ou "Individual" (PF)</td>
+              </tr>
+              <tr>
+                <td><code>active</code></td>
+                <td>boolean</td>
+                <td>Indica se o cliente está ativo</td>
+              </tr>
+              <tr>
+                <td><code>creationTime</code></td>
+                <td>datetime</td>
+                <td>Data e hora de criação do cadastro</td>
+              </tr>
+              <tr>
+                <td><code>lastUpdateTime</code></td>
+                <td>datetime</td>
+                <td>Data e hora da última atualização</td>
+              </tr>
+              <tr>
+                <td><code>salesCreditLimit</code></td>
+                <td>decimal</td>
+                <td>Limite de crédito total para vendas</td>
+              </tr>
+              <tr>
+                <td><code>availableSalesCreditLimit</code></td>
+                <td>decimal</td>
+                <td>Limite de crédito disponível</td>
+              </tr>
+              <tr>
+                <td><code>salesCreditLimitExpirationDate</code></td>
+                <td>datetime?</td>
+                <td>Data de expiração do limite de crédito (pode ser null)</td>
+              </tr>
+              <tr>
+                <td><code>isCreatedFromLead</code></td>
+                <td>boolean</td>
+                <td>Indica se o cliente foi criado a partir de um Lead</td>
+              </tr>
+              <tr>
+                <td><code>leadCreationTime</code></td>
+                <td>datetime</td>
+                <td>Data de criação do Lead original</td>
+              </tr>
+              <tr>
+                <td><code>leadConversionTime</code></td>
+                <td>datetime</td>
+                <td>Data de conversão do Lead em Cliente</td>
+              </tr>
+              <tr>
+                <td><code>addresses</code></td>
+                <td>array</td>
+                <td>Lista de endereços do cliente</td>
+              </tr>
+              <tr>
+                <td><code>contacts</code></td>
+                <td>array</td>
+                <td>Lista de contatos vinculados ao cliente</td>
+              </tr>
+              <tr>
+                <td><code>customFields</code></td>
+                <td>array</td>
+                <td>Campos customizados personalizáveis</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>CustomerAddressModel</h3>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Propriedade</th>
+                <th>Tipo</th>
+                <th>Descrição</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>street</code></td>
+                <td>string</td>
+                <td>Nome da rua/logradouro</td>
+              </tr>
+              <tr>
+                <td><code>number</code></td>
+                <td>string</td>
+                <td>Número do endereço</td>
+              </tr>
+              <tr>
+                <td><code>complement</code></td>
+                <td>string</td>
+                <td>Complemento (apto, sala, etc.)</td>
+              </tr>
+              <tr>
+                <td><code>neighborhood</code></td>
+                <td>string</td>
+                <td>Bairro</td>
+              </tr>
+              <tr>
+                <td><code>city</code></td>
+                <td>string</td>
+                <td>Cidade</td>
+              </tr>
+              <tr>
+                <td><code>state</code></td>
+                <td>string</td>
+                <td>Estado (UF)</td>
+              </tr>
+              <tr>
+                <td><code>zipCode</code></td>
+                <td>string</td>
+                <td>CEP</td>
+              </tr>
+              <tr>
+                <td><code>country</code></td>
+                <td>string</td>
+                <td>País</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>CustomerContactModel</h3>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Propriedade</th>
+                <th>Tipo</th>
+                <th>Descrição</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>name</code></td>
+                <td>string</td>
+                <td>Nome do contato</td>
+              </tr>
+              <tr>
+                <td><code>email</code></td>
+                <td>string</td>
+                <td>Email do contato</td>
+              </tr>
+              <tr>
+                <td><code>phoneNumber</code></td>
+                <td>string</td>
+                <td>Telefone do contato</td>
+              </tr>
+              <tr>
+                <td><code>position</code></td>
+                <td>string</td>
+                <td>Cargo/função do contato</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>CustomerCustomFieldModel</h3>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Propriedade</th>
+                <th>Tipo</th>
+                <th>Descrição</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>fieldType</code></td>
+                <td>string</td>
+                <td>Tipo do campo customizado</td>
+              </tr>
+              <tr>
+                <td><code>fieldSize</code></td>
+                <td>integer</td>
+                <td>Tamanho do campo</td>
+              </tr>
+              <tr>
+                <td><code>measurementUnit</code></td>
+                <td>string</td>
+                <td>Unidade de medida (se aplicável)</td>
+              </tr>
+              <tr>
+                <td><code>isHidden</code></td>
+                <td>boolean</td>
+                <td>Indica se o campo está oculto</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="exemplos">Exemplos de Uso</h2>
+
+        <h3>Exemplo 1: Buscar Todos os Clientes (paginação padrão)</h3>
+
+        <div class="code-block-wrapper">
+          <div class="code-block-header">
+            <span class="code-language">Bash</span>
+            <button class="copy-button">Copiar</button>
+          </div>
+          <pre><code class="language-bash">curl -X GET "https://api.holdprint.com/api-key/customers/data" \
+  -H "x-api-key: sua_api_key_aqui"</code></pre>
+        </div>
+
+        <h3>Exemplo 2: Buscar Clientes com Termo Específico</h3>
+
+        <div class="code-block-wrapper">
+          <div class="code-block-header">
+            <span class="code-language">Bash</span>
+            <button class="copy-button">Copiar</button>
+          </div>
+          <pre><code class="language-bash">curl -X GET "https://api.holdprint.com/api-key/customers/data?searchTerm=Silva" \
+  -H "x-api-key: sua_api_key_aqui"</code></pre>
+        </div>
+
+        <h3>Exemplo 3: Com Paginação Customizada</h3>
+
+        <div class="code-block-wrapper">
+          <div class="code-block-header">
+            <span class="code-language">Bash</span>
+            <button class="copy-button">Copiar</button>
+          </div>
+          <pre><code class="language-bash">curl -X GET "https://api.holdprint.com/api-key/customers/data?page=2&pageSize=50" \
+  -H "x-api-key: sua_api_key_aqui"</code></pre>
+        </div>
+
+        <h3>Exemplo de Resposta</h3>
+
+        <div class="code-block-wrapper">
+          <div class="code-block-header">
+            <span class="code-language">JSON</span>
+            <button class="copy-button">Copiar</button>
+          </div>
+          <pre><code class="language-json">{
+  "data": [
+    {
+      "id": "507f1f77bcf86cd799439011",
+      "name": "Empresa ABC Ltda",
+      "fullName": "Empresa ABC Comércio e Serviços Ltda",
+      "mainEmail": "contato@empresaabc.com.br",
+      "mainPhoneNumber": "(11) 98765-4321",
+      "site": "https://www.empresaabc.com.br",
+      "entityType": "LegalEntity",
+      "active": true,
+      "creationTime": "2024-01-15T10:30:00Z",
+      "lastUpdateTime": "2025-10-20T14:22:00Z",
+      "salesCreditLimit": 50000.00,
+      "availableSalesCreditLimit": 35000.00,
+      "salesCreditLimitExpirationDate": "2025-12-31T00:00:00Z",
+      "isCreatedFromLead": true,
+      "leadCreationTime": "2023-11-10T09:00:00Z",
+      "leadConversionTime": "2024-01-15T10:30:00Z",
+      "addresses": [
+        {
+          "street": "Avenida Paulista",
+          "number": "1000",
+          "complement": "Sala 501",
+          "neighborhood": "Bela Vista",
+          "city": "São Paulo",
+          "state": "SP",
+          "zipCode": "01310-100",
+          "country": "Brasil"
+        }
+      ],
+      "contacts": [
+        {
+          "name": "João Silva",
+          "email": "joao.silva@empresaabc.com.br",
+          "phoneNumber": "(11) 91234-5678",
+          "position": "Gerente de Compras"
+        },
+        {
+          "name": "Maria Santos",
+          "email": "maria.santos@empresaabc.com.br",
+          "phoneNumber": "(11) 98765-1234",
+          "position": "Diretora Comercial"
+        }
+      ],
+      "customFields": [
+        {
+          "fieldType": "industry_segment",
+          "fieldSize": 50,
+          "measurementUnit": "",
+          "isHidden": false
+        }
+      ]
+    }
+  ],
+  "totalCount": 245,
+  "page": 1,
+  "pageSize": 20,
+  "totalPages": 13,
+  "hasNextPage": true,
+  "hasPreviousPage": false
+}</code></pre>
+        </div>
+
+        <h2 id="regras-negocio">Regras de Negócio</h2>
+
+        <h3>Filtros Aplicados</h3>
+        <ul>
+          <li><strong>Soft Delete</strong>: Apenas clientes com <code>Deleted = false</code></li>
+          <li><strong>Busca</strong>: Se <code>searchTerm</code> informado, filtra por nome contendo o termo</li>
+        </ul>
+
+        <h3>Normalização de Parâmetros</h3>
+        <ul>
+          <li><strong>pageSize</strong>: Valores menores que 1 são ajustados para 20; máximo de 100</li>
+          <li><strong>page</strong>: Valores menores que 1 são ajustados para 1</li>
+        </ul>
+
+        <h3>Limite de Crédito</h3>
+        <ul>
+          <li><code>salesCreditLimit</code>: Limite total aprovado para o cliente</li>
+          <li><code>availableSalesCreditLimit</code>: Limite disponível após descontar pedidos em aberto</li>
+          <li><code>salesCreditLimitExpirationDate</code>: Data de validade do limite (null = sem expiração)</li>
+        </ul>
+
+        <h2 id="seguranca">Segurança e Multi-tenancy</h2>
+
+        <ul>
+          <li>Cada API Key está vinculada a um <code>AccountId</code></li>
+          <li>O lifetime scope customizado garante isolamento completo entre contas</li>
+          <li>Apenas dados da conta associada à API Key são retornados</li>
+          <li>Impossível acessar dados de outras contas</li>
+        </ul>
+
+        <h2 id="codigos-status">Códigos de Status</h2>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Código</th>
+                <th>Descrição</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>200 OK</code></td>
+                <td>Requisição bem-sucedida, retorna os dados</td>
+              </tr>
+              <tr>
+                <td><code>401 Unauthorized</code></td>
+                <td>API Key inválida ou ausente</td>
+              </tr>
+              <tr>
+                <td><code>400 Bad Request</code></td>
+                <td>Parâmetros inválidos</td>
+              </tr>
+              <tr>
+                <td><code>500 Internal Server Error</code></td>
+                <td>Erro interno no servidor</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="boas-praticas">Boas Práticas</h2>
+
+        <ul>
+          <li>Use o parâmetro <code>searchTerm</code> para buscas específicas em vez de carregar todos os clientes</li>
+          <li>Limite o <code>pageSize</code> entre 20 e 50 para otimizar performance</li>
+          <li>Verifique <code>hasNextPage</code> antes de solicitar a próxima página</li>
+          <li>Implemente cache local de clientes frequentemente acessados</li>
+          <li>Monitore o campo <code>active</code> para filtrar clientes inativos</li>
+          <li>Utilize <code>salesCreditLimitExpirationDate</code> para alertar sobre limites vencidos</li>
+        </ul>
+
+        <div class="alert alert-success">
+          <strong>✨ Performance</strong><br>
+          Todas as queries utilizam projeções MongoDB para carregar apenas campos necessários,
+          garantindo respostas rápidas mesmo com grandes volumes de dados.
+        </div>
+
+        <div class="alert alert-info">
+          <strong>💡 Relacionamento com Leads</strong><br>
+          Clientes criados a partir de Leads possuem <code>isCreatedFromLead = true</code> e
+          mantêm o histórico das datas de criação e conversão para análise do funil de vendas.
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="assets/script.js"></script>
+</body>
+</html>

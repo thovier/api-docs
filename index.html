@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Documentação oficial da API Holdprint - Integração para orçamentos, jobs, despesas e receitas">
+  <title>Holdprint API Documentation - Introdução</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <div class="docs-container">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <a href="index.html" class="logo">
+          <div class="logo-icon">&lt;/&gt;</div>
+          Holdprint API
+        </a>
+      </div>
+
+      <nav class="nav-menu">
+        <div class="nav-section">
+          <h3 class="nav-section-title">Primeiros Passos</h3>
+          <ul class="nav-list">
+            <li class="nav-item">
+              <a href="index.html" class="nav-link">Introdução</a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="nav-section">
+          <h3 class="nav-section-title">Endpoints</h3>
+          <ul class="nav-list">
+            <!-- Clientes -->
+            <li class="nav-item">
+              <div class="nav-group" data-group="customers">
+                <div class="nav-group-title">
+                  <span>Clientes</span>
+                  <svg class="nav-group-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                  </svg>
+                </div>
+                <ul class="nav-sublist">
+                  <li class="nav-item">
+                    <a href="customers-list.html" class="nav-link">Listagem</a>
+                  </li>
+                </ul>
+              </div>
+            </li>
+
+            <!-- Fornecedores -->
+            <li class="nav-item">
+              <div class="nav-group" data-group="suppliers">
+                <div class="nav-group-title">
+                  <span>Fornecedores</span>
+                  <svg class="nav-group-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                  </svg>
+                </div>
+                <ul class="nav-sublist">
+                  <li class="nav-item">
+                    <a href="suppliers-list.html" class="nav-link">Listagem</a>
+                  </li>
+                </ul>
+              </div>
+            </li>
+
+            <!-- Contas a Pagar -->
+            <li class="nav-item">
+              <div class="nav-group" data-group="expenses">
+                <div class="nav-group-title">
+                  <span>Contas a Pagar</span>
+                  <svg class="nav-group-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                  </svg>
+                </div>
+                <ul class="nav-sublist">
+                  <li class="nav-item">
+                    <a href="expenses-list.html" class="nav-link">Listagem</a>
+                  </li>
+                </ul>
+              </div>
+            </li>
+
+            <!-- Contas a Receber -->
+            <li class="nav-item">
+              <div class="nav-group" data-group="incomes">
+                <div class="nav-group-title">
+                  <span>Contas a Receber</span>
+                  <svg class="nav-group-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                  </svg>
+                </div>
+                <ul class="nav-sublist">
+                  <li class="nav-item">
+                    <a href="incomes-list.html" class="nav-link">Listagem</a>
+                  </li>
+                </ul>
+              </div>
+            </li>
+
+            <!-- Orçamentos -->
+            <li class="nav-item">
+              <div class="nav-group" data-group="budgets">
+                <div class="nav-group-title">
+                  <span>Orçamentos</span>
+                  <svg class="nav-group-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                  </svg>
+                </div>
+                <ul class="nav-sublist">
+                  <li class="nav-item">
+                    <a href="budgets-list.html" class="nav-link">Listagem</a>
+                  </li>
+                </ul>
+              </div>
+            </li>
+
+            <!-- Jobs -->
+            <li class="nav-item">
+              <div class="nav-group" data-group="jobs">
+                <div class="nav-group-title">
+                  <span>Jobs</span>
+                  <svg class="nav-group-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                  </svg>
+                </div>
+                <ul class="nav-sublist">
+                  <li class="nav-item">
+                    <a href="jobs-list.html" class="nav-link">Listagem</a>
+                  </li>
+                </ul>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <div class="content-wrapper">
+        <h1>Bem-vindo à API Holdprint</h1>
+
+        <p>
+          A API Holdprint foi desenvolvida seguindo os padrões REST, permitindo que você integre facilmente
+          seus sistemas com nossa plataforma de gestão de impressão. Acesse dados de orçamentos, jobs,
+          despesas e receitas de forma segura e eficiente.
+        </p>
+
+        <div class="alert alert-info">
+          <strong>📘 Documentação Completa</strong><br>
+          Esta documentação fornece todos os detalhes necessários para integrar sua aplicação com a API Holdprint,
+          incluindo exemplos de código, estruturas de dados e guias de melhores práticas.
+        </div>
+
+        <h2 id="autenticacao">Autenticação</h2>
+
+        <p>
+          Todos os endpoints da API Holdprint requerem autenticação via <strong>API Key</strong>.
+          A chave deve ser enviada no header de cada requisição.
+        </p>
+
+        <h3>Header de Autenticação</h3>
+
+        <div class="code-block-wrapper">
+          <div class="code-block-header">
+            <span class="code-language">HTTP</span>
+            <button class="copy-button">Copiar</button>
+          </div>
+          <pre><code class="language-http">x-api-key: sua_api_key_aqui</code></pre>
+        </div>
+
+        <div class="alert alert-warning">
+          <strong>⚠️ Segurança</strong><br>
+          Mantenha sua API Key em segredo. Não compartilhe em repositórios públicos ou no código front-end.
+          Use variáveis de ambiente para armazenar suas credenciais.
+        </div>
+
+        <h3>Exemplo de Requisição Autenticada</h3>
+
+        <div class="code-block-wrapper">
+          <div class="code-block-header">
+            <span class="code-language">Bash</span>
+            <button class="copy-button">Copiar</button>
+          </div>
+          <pre><code class="language-bash">curl -X GET "https://api.holdprint.com/api-key/budgets/data?page=1&pageSize=20" \
+  -H "x-api-key: sua_api_key_aqui"</code></pre>
+        </div>
+
+        <h2 id="url-base">URL Base</h2>
+
+        <p>Todas as requisições devem ser feitas para a seguinte URL base:</p>
+
+        <div class="code-block-wrapper">
+          <div class="code-block-header">
+            <span class="code-language">URL</span>
+            <button class="copy-button">Copiar</button>
+          </div>
+          <pre><code>https://api.holdprint.com</code></pre>
+        </div>
+
+        <h2 id="formato-resposta">Formato de Resposta</h2>
+
+        <p>
+          Todas as respostas da API são retornadas em formato <strong>JSON</strong> com codificação UTF-8.
+          Endpoints de listagem utilizam o padrão de paginação consistente.
+        </p>
+
+        <h3>Estrutura Padrão de Resposta Paginada</h3>
+
+        <div class="code-block-wrapper">
+          <div class="code-block-header">
+            <span class="code-language">JSON</span>
+            <button class="copy-button">Copiar</button>
+          </div>
+          <pre><code class="language-json">{
+  "data": [],
+  "totalCount": 150,
+  "page": 1,
+  "pageSize": 20,
+  "totalPages": 8,
+  "hasNextPage": true,
+  "hasPreviousPage": false
+}</code></pre>
+        </div>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Propriedade</th>
+                <th>Tipo</th>
+                <th>Descrição</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>data</code></td>
+                <td>array</td>
+                <td>Lista de itens da página atual</td>
+              </tr>
+              <tr>
+                <td><code>totalCount</code></td>
+                <td>long</td>
+                <td>Quantidade total de registros que atendem aos filtros</td>
+              </tr>
+              <tr>
+                <td><code>page</code></td>
+                <td>integer</td>
+                <td>Número da página atual</td>
+              </tr>
+              <tr>
+                <td><code>pageSize</code></td>
+                <td>integer</td>
+                <td>Quantidade de itens por página</td>
+              </tr>
+              <tr>
+                <td><code>totalPages</code></td>
+                <td>integer</td>
+                <td>Número total de páginas disponíveis</td>
+              </tr>
+              <tr>
+                <td><code>hasNextPage</code></td>
+                <td>boolean</td>
+                <td>Indica se existe uma próxima página</td>
+              </tr>
+              <tr>
+                <td><code>hasPreviousPage</code></td>
+                <td>boolean</td>
+                <td>Indica se existe uma página anterior</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="parametros-comuns">Parâmetros Comuns</h2>
+
+        <p>Os seguintes parâmetros são comuns à maioria dos endpoints de listagem:</p>
+
+        <ul class="param-list">
+          <li class="param-item">
+            <div class="param-header">
+              <code class="param-name">page</code>
+              <span class="param-type">integer</span>
+              <span class="badge badge-optional">Opcional</span>
+            </div>
+            <p class="param-description">
+              Número da página a ser retornada. Valor mínimo: 1. Padrão: 1.
+            </p>
+          </li>
+
+          <li class="param-item">
+            <div class="param-header">
+              <code class="param-name">pageSize</code>
+              <span class="param-type">integer</span>
+              <span class="badge badge-optional">Opcional</span>
+            </div>
+            <p class="param-description">
+              Quantidade de registros por página. Mínimo: 1, Máximo: 100. Padrão: 20.
+            </p>
+          </li>
+
+          <li class="param-item">
+            <div class="param-header">
+              <code class="param-name">startDate</code>
+              <span class="param-type">datetime</span>
+              <span class="badge badge-optional">Opcional</span>
+            </div>
+            <p class="param-description">
+              Data inicial para filtro. Formato ISO 8601 (ex: 2025-01-01T00:00:00Z ou 2025-01-01).
+              O comportamento padrão varia por endpoint.
+            </p>
+          </li>
+
+          <li class="param-item">
+            <div class="param-header">
+              <code class="param-name">endDate</code>
+              <span class="param-type">datetime</span>
+              <span class="badge badge-optional">Opcional</span>
+            </div>
+            <p class="param-description">
+              Data final para filtro. Formato ISO 8601. O comportamento padrão varia por endpoint.
+            </p>
+          </li>
+
+          <li class="param-item">
+            <div class="param-header">
+              <code class="param-name">language</code>
+              <span class="param-type">string</span>
+              <span class="badge badge-optional">Opcional</span>
+            </div>
+            <p class="param-description">
+              Código do idioma para tradução de campos (ex: "pt-BR", "en-US", "es-ES"). Padrão: "pt-BR".
+            </p>
+          </li>
+        </ul>
+
+        <h2 id="codigos-status">Códigos de Status HTTP</h2>
+
+        <p>A API utiliza os seguintes códigos de status HTTP:</p>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Código</th>
+                <th>Status</th>
+                <th>Descrição</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>200</code></td>
+                <td>OK</td>
+                <td>Requisição bem-sucedida</td>
+              </tr>
+              <tr>
+                <td><code>400</code></td>
+                <td>Bad Request</td>
+                <td>Parâmetros inválidos ou malformados</td>
+              </tr>
+              <tr>
+                <td><code>401</code></td>
+                <td>Unauthorized</td>
+                <td>API Key inválida ou ausente</td>
+              </tr>
+              <tr>
+                <td><code>404</code></td>
+                <td>Not Found</td>
+                <td>Recurso não encontrado</td>
+              </tr>
+              <tr>
+                <td><code>429</code></td>
+                <td>Too Many Requests</td>
+                <td>Limite de taxa excedido</td>
+              </tr>
+              <tr>
+                <td><code>500</code></td>
+                <td>Internal Server Error</td>
+                <td>Erro interno no servidor</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="rate-limiting">Rate Limiting</h2>
+
+        <p>
+          Para garantir a estabilidade e disponibilidade da API, implementamos limites de taxa de requisições.
+          Consulte o suporte para informações sobre os limites específicos da sua conta.
+        </p>
+
+        <div class="alert alert-info">
+          <strong>💡 Dica</strong><br>
+          Implemente retry com backoff exponencial em caso de erro 429 (Too Many Requests) para lidar
+          adequadamente com os limites de taxa.
+        </div>
+
+        <h2 id="proximos-passos">Próximos Passos</h2>
+
+        <p>Explore os endpoints disponíveis no menu lateral:</p>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; margin-top: 2rem;">
+          <a href="customers-list.html" style="display: block; padding: 1.5rem; background: white; border: 1px solid var(--border-color); border-radius: 8px; text-decoration: none;">
+            <h3 style="margin-bottom: 0.5rem; color: var(--primary-navy);">👥 Clientes</h3>
+            <p style="margin: 0; color: var(--text-secondary); font-size: 0.9rem;">
+              Consulte dados cadastrais de clientes com endereços e contatos
+            </p>
+          </a>
+
+          <a href="suppliers-list.html" style="display: block; padding: 1.5rem; background: white; border: 1px solid var(--border-color); border-radius: 8px; text-decoration: none;">
+            <h3 style="margin-bottom: 0.5rem; color: var(--primary-navy);">🏭 Fornecedores</h3>
+            <p style="margin: 0; color: var(--text-secondary); font-size: 0.9rem;">
+              Acesse informações de fornecedores e dados de compra
+            </p>
+          </a>
+
+          <a href="expenses-list.html" style="display: block; padding: 1.5rem; background: white; border: 1px solid var(--border-color); border-radius: 8px; text-decoration: none;">
+            <h3 style="margin-bottom: 0.5rem; color: var(--primary-navy);">💸 Contas a Pagar</h3>
+            <p style="margin: 0; color: var(--text-secondary); font-size: 0.9rem;">
+              Consulte despesas e contas a pagar da sua conta
+            </p>
+          </a>
+
+          <a href="incomes-list.html" style="display: block; padding: 1.5rem; background: white; border: 1px solid var(--border-color); border-radius: 8px; text-decoration: none;">
+            <h3 style="margin-bottom: 0.5rem; color: var(--primary-navy);">💰 Contas a Receber</h3>
+            <p style="margin: 0; color: var(--text-secondary); font-size: 0.9rem;">
+              Acesse receitas e contas a receber
+            </p>
+          </a>
+
+          <a href="budgets-list.html" style="display: block; padding: 1.5rem; background: white; border: 1px solid var(--border-color); border-radius: 8px; text-decoration: none;">
+            <h3 style="margin-bottom: 0.5rem; color: var(--primary-navy);">📋 Orçamentos</h3>
+            <p style="margin: 0; color: var(--text-secondary); font-size: 0.9rem;">
+              Consulte dados de orçamentos com propostas, itens e produtos
+            </p>
+          </a>
+
+          <a href="jobs-list.html" style="display: block; padding: 1.5rem; background: white; border: 1px solid var(--border-color); border-radius: 8px; text-decoration: none;">
+            <h3 style="margin-bottom: 0.5rem; color: var(--primary-navy);">⚙️ Jobs</h3>
+            <p style="margin: 0; color: var(--text-secondary); font-size: 0.9rem;">
+              Acesse informações de jobs, custos e produção
+            </p>
+          </a>
+        </div>
+
+        <h2 id="suporte">Suporte</h2>
+
+        <p>
+          Para dúvidas adicionais ou suporte técnico, entre em contato com o time de desenvolvimento da Holdprint.
+        </p>
+
+        <div class="alert alert-success">
+          <strong>✨ Versão da API: 1.0</strong><br>
+          Data da documentação: Outubro de 2025
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="assets/script.js"></script>
+</body>
+</html>

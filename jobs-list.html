@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Documentação do endpoint de listagem de jobs da API Holdprint">
+  <title>Jobs - Listagem | Holdprint API</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <div class="docs-container">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <a href="index.html" class="logo">
+          <div class="logo-icon">&lt;/&gt;</div>
+          Holdprint API
+        </a>
+      </div>
+
+      <nav class="nav-menu">
+        <div class="nav-section">
+          <h3 class="nav-section-title">Primeiros Passos</h3>
+          <ul class="nav-list">
+            <li class="nav-item">
+              <a href="index.html" class="nav-link">Introdução</a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="nav-section">
+          <h3 class="nav-section-title">Endpoints</h3>
+          <ul class="nav-list">
+            <li class="nav-item">
+              <div class="nav-group" data-group="budgets">
+                <div class="nav-group-title">
+                  <span>Orçamentos</span>
+                  <svg class="nav-group-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                  </svg>
+                </div>
+                <ul class="nav-sublist">
+                  <li class="nav-item">
+                    <a href="budgets-list.html" class="nav-link">Listagem</a>
+                  </li>
+                </ul>
+              </div>
+            </li>
+
+            <li class="nav-item">
+              <div class="nav-group expanded" data-group="jobs">
+                <div class="nav-group-title">
+                  <span>Jobs</span>
+                  <svg class="nav-group-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                  </svg>
+                </div>
+                <ul class="nav-sublist">
+                  <li class="nav-item">
+                    <a href="jobs-list.html" class="nav-link">Listagem</a>
+                  </li>
+                </ul>
+              </div>
+            </li>
+
+            <li class="nav-item">
+              <div class="nav-group" data-group="expenses">
+                <div class="nav-group-title">
+                  <span>Contas a Pagar</span>
+                  <svg class="nav-group-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                  </svg>
+                </div>
+                <ul class="nav-sublist">
+                  <li class="nav-item">
+                    <a href="expenses-list.html" class="nav-link">Listagem</a>
+                  </li>
+                </ul>
+              </div>
+            </li>
+
+            <li class="nav-item">
+              <div class="nav-group" data-group="incomes">
+                <div class="nav-group-title">
+                  <span>Contas a Receber</span>
+                  <svg class="nav-group-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                  </svg>
+                </div>
+                <ul class="nav-sublist">
+                  <li class="nav-item">
+                    <a href="incomes-list.html" class="nav-link">Listagem</a>
+                  </li>
+                </ul>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <div class="content-wrapper">
+        <!-- Endpoint Header -->
+        <div class="endpoint-header">
+          <div class="endpoint-method-url">
+            <span class="method-badge">GET</span>
+            <code class="endpoint-url">/api-key/jobs/data</code>
+          </div>
+          <p class="endpoint-description">
+            Consulta dados detalhados de jobs (trabalhos/pedidos) com informações sobre custos, produção,
+            tasks, feedstocks e produtos.
+          </p>
+        </div>
+
+        <h2 id="visao-geral">Visão Geral</h2>
+
+        <p>
+          Este endpoint permite consultar jobs com suporte a paginação, filtros por data e tradução de campos.
+          Retorna informações completas sobre custos em diferentes fases (orçado, aprovado, planejado, realizado)
+          e dados de produção incluindo progresso, tasks e insumos consumidos.
+        </p>
+
+        <div class="alert alert-warning">
+          <strong>⚠️ Filtro Padrão</strong><br>
+          Se nenhuma data for informada, este endpoint retorna apenas jobs do <strong>mês corrente</strong>.
+          Para buscar jobs históricos, você deve especificar <code>startDate</code> e <code>endDate</code> explicitamente.
+        </div>
+
+        <h2 id="autenticacao">Autenticação</h2>
+
+        <p>Este endpoint requer autenticação via <strong>API Key</strong> no header:</p>
+
+        <div class="code-block-wrapper">
+          <div class="code-block-header">
+            <span class="code-language">HTTP</span>
+            <button class="copy-button">Copiar</button>
+          </div>
+          <pre><code class="language-http">x-api-key: sua_api_key_aqui</code></pre>
+        </div>
+
+        <h2 id="parametros">Parâmetros de Consulta</h2>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Parâmetro</th>
+                <th>Tipo</th>
+                <th>Padrão</th>
+                <th>Descrição</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>page</code></td>
+                <td>integer</td>
+                <td>1</td>
+                <td>Número da página a ser retornada (mínimo: 1)</td>
+              </tr>
+              <tr>
+                <td><code>pageSize</code></td>
+                <td>integer</td>
+                <td>20</td>
+                <td>Quantidade de registros por página (mínimo: 1, máximo: 100)</td>
+              </tr>
+              <tr>
+                <td><code>startDate</code></td>
+                <td>datetime</td>
+                <td>Primeiro dia do mês atual</td>
+                <td>Data inicial para filtrar jobs (formato ISO 8601)</td>
+              </tr>
+              <tr>
+                <td><code>endDate</code></td>
+                <td>datetime</td>
+                <td>Último dia do mês atual</td>
+                <td>Data final para filtrar jobs (formato ISO 8601)</td>
+              </tr>
+              <tr>
+                <td><code>language</code></td>
+                <td>string</td>
+                <td>"pt-BR"</td>
+                <td>Código do idioma para tradução de campos</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="estrutura-resposta">Estrutura da Resposta</h2>
+
+        <h3>JobDataModel (Resumido)</h3>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Propriedade</th>
+                <th>Tipo</th>
+                <th>Descrição</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>id</code></td>
+                <td>string</td>
+                <td>Identificador único (ObjectId) do job</td>
+              </tr>
+              <tr>
+                <td><code>code</code></td>
+                <td>integer</td>
+                <td>Código sequencial do job</td>
+              </tr>
+              <tr>
+                <td><code>title</code></td>
+                <td>string</td>
+                <td>Título/descrição do job</td>
+              </tr>
+              <tr>
+                <td><code>customerName</code></td>
+                <td>string</td>
+                <td>Nome do cliente associado ao job</td>
+              </tr>
+              <tr>
+                <td><code>responsibleName</code></td>
+                <td>string</td>
+                <td>Nome completo do responsável pelo job</td>
+              </tr>
+              <tr>
+                <td><code>commercialResponsibleName</code></td>
+                <td>string</td>
+                <td>Nome completo do responsável comercial</td>
+              </tr>
+              <tr>
+                <td><code>creationTime</code></td>
+                <td>datetime</td>
+                <td>Data e hora de criação do job</td>
+              </tr>
+              <tr>
+                <td><code>deliveryNeeded</code></td>
+                <td>datetime?</td>
+                <td>Data necessária para entrega</td>
+              </tr>
+              <tr>
+                <td><code>deliveryExpected</code></td>
+                <td>datetime?</td>
+                <td>Data esperada de entrega</td>
+              </tr>
+              <tr>
+                <td><code>totalPrice</code></td>
+                <td>decimal</td>
+                <td>Preço total do job</td>
+              </tr>
+              <tr>
+                <td><code>paymentOption</code></td>
+                <td>string</td>
+                <td>Forma de pagamento selecionada</td>
+              </tr>
+              <tr>
+                <td><code>jobChargeStatus</code></td>
+                <td>string</td>
+                <td>Status de cobrança (Pending, Partial, Paid, Overdue)</td>
+              </tr>
+              <tr>
+                <td><code>jobInvoiceStatus</code></td>
+                <td>string</td>
+                <td>Status de faturamento (NotIssued, Partial, Issued, Cancelled)</td>
+              </tr>
+              <tr>
+                <td><code>isFinalized</code></td>
+                <td>boolean</td>
+                <td>Indica se o job foi finalizado</td>
+              </tr>
+              <tr>
+                <td><code>costs</code></td>
+                <td>object</td>
+                <td>Detalhes de custos em diferentes fases</td>
+              </tr>
+              <tr>
+                <td><code>production</code></td>
+                <td>object</td>
+                <td>Informações de produção (status, progresso, items, tasks)</td>
+              </tr>
+              <tr>
+                <td><code>products</code></td>
+                <td>array</td>
+                <td>Lista de produtos do job (do memento de custo)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>JobCostDataModel</h3>
+
+        <p>Representa custos em 4 fases diferentes:</p>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Propriedade</th>
+                <th>Descrição</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>budgeted*</code></td>
+                <td>Valores orçados (TotalPrice, ProductionCost, SellingCost, Profit, ProfitPercentual)</td>
+              </tr>
+              <tr>
+                <td><code>approved*</code></td>
+                <td>Valores aprovados pelo cliente</td>
+              </tr>
+              <tr>
+                <td><code>planned*</code></td>
+                <td>Valores planejados para produção</td>
+              </tr>
+              <tr>
+                <td><code>realized*</code></td>
+                <td>Valores realizados (custos reais)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>JobProductionDataModel</h3>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Propriedade</th>
+                <th>Tipo</th>
+                <th>Descrição</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>status</code></td>
+                <td>string</td>
+                <td>Status da produção: "Started" ou "NotStarted"</td>
+              </tr>
+              <tr>
+                <td><code>progressPercentage</code></td>
+                <td>decimal?</td>
+                <td>Percentual de progresso (0-100), calculado por tasks finalizadas</td>
+              </tr>
+              <tr>
+                <td><code>startDate</code></td>
+                <td>datetime?</td>
+                <td>Data de início (menor data entre todas as tasks)</td>
+              </tr>
+              <tr>
+                <td><code>endDate</code></td>
+                <td>datetime?</td>
+                <td>Data de término (maior data entre todas as tasks)</td>
+              </tr>
+              <tr>
+                <td><code>items</code></td>
+                <td>array</td>
+                <td>Lista de itens de produção com tasks e feedstocks</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="alert alert-info">
+          <strong>📊 Cálculos Automáticos</strong><br>
+          <strong>progressPercentage</strong>: (tasks finalizadas / total de tasks) × 100<br>
+          <strong>startDate</strong>: Menor data entre StartedDate, ReleasedDate ou ScheduleStartDate<br>
+          <strong>endDate</strong>: Maior data entre FinalizedDate ou ScheduleEndDate
+        </div>
+
+        <h3>JobProductionTaskDataModel</h3>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Propriedade</th>
+                <th>Tipo</th>
+                <th>Descrição</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>publicId</code></td>
+                <td>integer</td>
+                <td>ID público da tarefa</td>
+              </tr>
+              <tr>
+                <td><code>name</code></td>
+                <td>string</td>
+                <td>Nome da tarefa</td>
+              </tr>
+              <tr>
+                <td><code>processPublicId</code></td>
+                <td>integer</td>
+                <td>ID público do processo associado</td>
+              </tr>
+              <tr>
+                <td><code>productionStatus</code></td>
+                <td>string</td>
+                <td>NotStarted, InProgress, Paused, Finalized, Cancelled</td>
+              </tr>
+              <tr>
+                <td><code>duration</code></td>
+                <td>decimal</td>
+                <td>Duração estimada/real (em minutos)</td>
+              </tr>
+              <tr>
+                <td><code>scheduleStartDate</code></td>
+                <td>datetime?</td>
+                <td>Data agendada de início</td>
+              </tr>
+              <tr>
+                <td><code>scheduleEndDate</code></td>
+                <td>datetime?</td>
+                <td>Data agendada de término</td>
+              </tr>
+              <tr>
+                <td><code>startedDate</code></td>
+                <td>datetime?</td>
+                <td>Data real de início</td>
+              </tr>
+              <tr>
+                <td><code>finalizedDate</code></td>
+                <td>datetime?</td>
+                <td>Data real de finalização</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>JobProductionFeedstockDataModel</h3>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Propriedade</th>
+                <th>Tipo</th>
+                <th>Descrição</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>feedstockId</code></td>
+                <td>string</td>
+                <td>ID único (ObjectId) do feedstock</td>
+              </tr>
+              <tr>
+                <td><code>publicId</code></td>
+                <td>integer</td>
+                <td>ID público do feedstock</td>
+              </tr>
+              <tr>
+                <td><code>comercialId</code></td>
+                <td>integer</td>
+                <td>ID comercial do feedstock</td>
+              </tr>
+              <tr>
+                <td><code>options</code></td>
+                <td>object</td>
+                <td>Dicionário com opções traduzidas (ex: "Largura": "210mm")</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="exemplos">Exemplos de Uso</h2>
+
+        <h3>Exemplo 1: Buscar Jobs do Mês Atual (padrão)</h3>
+
+        <div class="code-block-wrapper">
+          <div class="code-block-header">
+            <span class="code-language">Bash</span>
+            <button class="copy-button">Copiar</button>
+          </div>
+          <pre><code class="language-bash">curl -X GET "https://api.holdprint.com/api-key/jobs/data?page=1&pageSize=20" \
+  -H "x-api-key: sua_api_key_aqui"</code></pre>
+        </div>
+
+        <h3>Exemplo 2: Buscar Todos os Jobs (sem filtro de data)</h3>
+
+        <div class="code-block-wrapper">
+          <div class="code-block-header">
+            <span class="code-language">Bash</span>
+            <button class="copy-button">Copiar</button>
+          </div>
+          <pre><code class="language-bash">curl -X GET "https://api.holdprint.com/api-key/jobs/data?page=1&pageSize=100&startDate=2000-01-01&endDate=2099-12-31" \
+  -H "x-api-key: sua_api_key_aqui"</code></pre>
+        </div>
+
+        <h3>Exemplo 3: Com Filtro de Período Específico</h3>
+
+        <div class="code-block-wrapper">
+          <div class="code-block-header">
+            <span class="code-language">Bash</span>
+            <button class="copy-button">Copiar</button>
+          </div>
+          <pre><code class="language-bash">curl -X GET "https://api.holdprint.com/api-key/jobs/data?page=1&pageSize=10&startDate=2025-10-01&endDate=2025-10-31&language=pt-BR" \
+  -H "x-api-key: sua_api_key_aqui"</code></pre>
+        </div>
+
+        <h2 id="diferencas">Diferenças em Relação ao Endpoint de Budgets</h2>
+
+        <ul>
+          <li><strong>Filtro de Data</strong>: Padrão é mês corrente (Budgets não tem filtro padrão)</li>
+          <li><strong>Estrutura de Custos</strong>: Jobs incluem custos em 4 fases (budgeted, approved, planned, realized)</li>
+          <li><strong>Informações de Produção</strong>: Jobs incluem dados completos de produção (items, tasks, feedstocks, progresso)</li>
+          <li><strong>Produtos</strong>: Jobs retornam produtos dos mementos de custo (ao contrário dos produtos de catálogo dos Budgets)</li>
+        </ul>
+
+        <h2 id="boas-praticas">Boas Práticas</h2>
+
+        <ul>
+          <li>Sempre especifique <code>startDate</code> e <code>endDate</code> para buscar jobs históricos</li>
+          <li>Use <code>pageSize</code> entre 20 e 50 para otimizar performance</li>
+          <li>Verifique <code>hasNextPage</code> antes de solicitar a próxima página</li>
+          <li>Implemente cache local para reduzir chamadas à API</li>
+          <li>O filtro padrão de mês corrente já otimiza a maioria dos casos de uso</li>
+        </ul>
+
+        <div class="alert alert-success">
+          <strong>✨ Dica</strong><br>
+          Para grandes volumes de dados, sempre use filtros de data específicos e evite buscar todas
+          as páginas desnecessariamente.
+        </div>
+
+        <h2 id="codigos-status">Códigos de Status</h2>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Código</th>
+                <th>Descrição</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>200 OK</code></td>
+                <td>Requisição bem-sucedida, retorna os dados</td>
+              </tr>
+              <tr>
+                <td><code>401 Unauthorized</code></td>
+                <td>API Key inválida ou ausente</td>
+              </tr>
+              <tr>
+                <td><code>400 Bad Request</code></td>
+                <td>Parâmetros inválidos</td>
+              </tr>
+              <tr>
+                <td><code>500 Internal Server Error</code></td>
+                <td>Erro interno no servidor</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="assets/script.js"></script>
+</body>
+</html>
