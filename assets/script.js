@@ -4,6 +4,153 @@
  */
 
 // ========================================
+// Menu Loader (Centralizado)
+// ========================================
+
+class MenuLoader {
+  constructor() {
+    this.loadMenu();
+  }
+
+  getMenuHTML() {
+    // Menu HTML centralizado - edite apenas aqui para atualizar todos os HTMLs
+    return `<aside class="sidebar">
+  <div class="sidebar-header">
+    <a href="index.html" class="logo">
+      <div class="logo-icon">&lt;/&gt;</div>
+      Holdprint API
+    </a>
+  </div>
+
+  <nav class="nav-menu">
+    <div class="nav-section">
+      <h3 class="nav-section-title">Primeiros Passos</h3>
+      <ul class="nav-list">
+        <li class="nav-item">
+          <a href="index.html" class="nav-link">Introdução</a>
+        </li>
+      </ul>
+    </div>
+
+    <div class="nav-section">
+      <h3 class="nav-section-title">Endpoints</h3>
+      <ul class="nav-list">
+        <li class="nav-item">
+          <div class="nav-group" data-group="customers">
+            <div class="nav-group-title">
+              <span>Clientes</span>
+              <svg class="nav-group-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+              </svg>
+            </div>
+            <ul class="nav-sublist">
+              <li class="nav-item">
+                <a href="customers-list.html" class="nav-link">Listagem</a>
+              </li>
+            </ul>
+          </div>
+        </li>
+
+        <li class="nav-item">
+          <div class="nav-group" data-group="suppliers">
+            <div class="nav-group-title">
+              <span>Fornecedores</span>
+              <svg class="nav-group-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+              </svg>
+            </div>
+            <ul class="nav-sublist">
+              <li class="nav-item">
+                <a href="suppliers-list.html" class="nav-link">Listagem</a>
+              </li>
+            </ul>
+          </div>
+        </li>
+
+        <li class="nav-item">
+          <div class="nav-group" data-group="expenses">
+            <div class="nav-group-title">
+              <span>Contas a Pagar</span>
+              <svg class="nav-group-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+              </svg>
+            </div>
+            <ul class="nav-sublist">
+              <li class="nav-item">
+                <a href="expenses-list.html" class="nav-link">Listagem</a>
+              </li>
+            </ul>
+          </div>
+        </li>
+
+        <li class="nav-item">
+          <div class="nav-group" data-group="incomes">
+            <div class="nav-group-title">
+              <span>Contas a Receber</span>
+              <svg class="nav-group-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+              </svg>
+            </div>
+            <ul class="nav-sublist">
+              <li class="nav-item">
+                <a href="incomes-list.html" class="nav-link">Listagem</a>
+              </li>
+            </ul>
+          </div>
+        </li>
+
+        <li class="nav-item">
+          <div class="nav-group" data-group="budgets">
+            <div class="nav-group-title">
+              <span>Orçamentos</span>
+              <svg class="nav-group-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+              </svg>
+            </div>
+            <ul class="nav-sublist">
+              <li class="nav-item">
+                <a href="budgets-list.html" class="nav-link">Listagem</a>
+              </li>
+            </ul>
+          </div>
+        </li>
+
+        <li class="nav-item">
+          <div class="nav-group" data-group="jobs">
+            <div class="nav-group-title">
+              <span>Jobs</span>
+              <svg class="nav-group-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+              </svg>
+            </div>
+            <ul class="nav-sublist">
+              <li class="nav-item">
+                <a href="jobs-list.html" class="nav-link">Listagem</a>
+              </li>
+            </ul>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </nav>
+</aside>`;
+  }
+
+  loadMenu() {
+    const container = document.getElementById('sidebar-container');
+    if (container) {
+      container.innerHTML = this.getMenuHTML();
+      this.initializeAfterMenuLoad();
+    }
+  }
+
+  initializeAfterMenuLoad() {
+    new NavigationManager();
+    new SearchManager();
+  }
+}
+
+// ========================================
 // Navigation Menu Management
 // ========================================
 
@@ -377,13 +524,14 @@ class SearchManager {
 // ========================================
 
 document.addEventListener('DOMContentLoaded', () => {
-  // Initialize all managers
-  new NavigationManager();
+  // Primeiro carregar o menu, depois inicializar os outros managers
+  new MenuLoader();
+
+  // Managers que não dependem do menu
   new CodeBlockManager();
   new TryItManager();
   new ScrollManager();
   new MobileMenuManager();
-  new SearchManager();
 
   console.log('Holdprint API Documentation initialized successfully');
 });
